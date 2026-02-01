@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+"""
+Graph visualization helpers.
+
+This module renders the package import graph to an image file using NetworkX
+and Matplotlib. It validates that the graph is acyclic before attempting to
+layout and draw nodes/edges.
+"""
+
 from typing import Tuple
 
 import matplotlib.pyplot as plt

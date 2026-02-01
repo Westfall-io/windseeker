@@ -1,5 +1,15 @@
 from __future__ import annotations
 
+"""
+Graph utilities for building and analysing SysML package import graphs.
+
+Key responsibilities:
+- Build a directed graph from scanned package text where edges point from a
+    package to the packages it imports.
+- Detect cycles and raise `ImportCycleError`.
+- Produce a topological ordering and helper functions for unresolved imports.
+"""
+
 from typing import Dict, List, Set
 
 import networkx as nx

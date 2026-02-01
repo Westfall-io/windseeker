@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+"""
+Filesystem scanner for .sysml files.
+
+`scan_folder` recursively finds `.sysml` files, strips line comments, and
+extracts only top-level package declarations to produce a mapping:
+    top_level_package_name -> package full text
+"""
+
 from pathlib import Path
 from typing import Dict
 

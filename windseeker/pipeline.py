@@ -1,5 +1,18 @@
 from __future__ import annotations
 
+"""
+High-level pipeline orchestration for Windseeker.
+
+This module coordinates the end-to-end flow:
+    1. Scan a folder for top-level package declarations.
+    2. Build and validate the import graph (cycles, missing imports).
+    3. Optionally write a visualization of the import graph.
+    4. Produce a concatenated SysML output and a dependency-ordered notebook.
+    5. Optionally execute the notebook and extract rendered views.
+
+The primary entrypoint is `run_pipeline` which returns a `PipelineResult`.
+"""
+
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Set
 

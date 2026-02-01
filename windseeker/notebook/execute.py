@@ -1,5 +1,15 @@
 from __future__ import annotations
 
+"""
+Notebook execution and issue collection helpers.
+
+This module executes a notebook (using `nbclient` if available, falling
+back to `jupyter nbconvert`), inspects outputs for error patterns, and
+classifies issues into fatal vs view-related warnings. It exposes helpers to
+collect and format execution issues so the pipeline can decide whether to
+fail or continue when views fail.
+"""
+
 import re
 import shutil
 import subprocess

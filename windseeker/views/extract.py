@@ -1,5 +1,13 @@
 from __future__ import annotations
 
+"""
+Extract rendered view images from an executed notebook.
+
+This module locates cells that begin with the `%view` magic, inspects their
+outputs for SVG or PNG content, and saves the images to disk. It supports
+writing raw SVG, PNG and optional JPG fallbacks.
+"""
+
 import base64
 import io
 import re

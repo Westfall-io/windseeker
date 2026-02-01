@@ -1,5 +1,15 @@
 from __future__ import annotations
 
+"""
+Parsing helpers for extracting top-level SysML package declarations, imports,
+and view names from .sysml file content.
+
+This module provides robust, line-oriented matching for:
+- top-level `package` declarations (including block and semicolon forms),
+- `import` statements (returns top-level package names), and
+- `view` declarations nested inside packages (returns fully-qualified names).
+"""
+
 import re
 from typing import Dict, List, Tuple
 

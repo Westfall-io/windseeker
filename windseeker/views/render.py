@@ -1,5 +1,14 @@
 from __future__ import annotations
 
+"""
+SVG rendering helpers and format conversions.
+
+This module provides:
+- `SvgRenderLimits`: configuration to avoid excessively large renders
+- `svg_to_png`: render SVG text to PNG using cairosvg with automatic scaling
+- `png_to_jpg`: convert a PNG file to a JPG using Pillow
+"""
+
 import math
 from dataclasses import dataclass
 from typing import Optional

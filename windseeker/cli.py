@@ -1,5 +1,16 @@
 from __future__ import annotations
 
+"""
+CLI entrypoints for Windseeker.
+
+Provides a Typer-based command-line interface with two commands:
+- `run`: execute the full pipeline (scan, graph, notebook, execute, extract views)
+- `order`: print the topological package order
+
+This module wires CLI options to the `windseeker.pipeline` functions and formats
+human-friendly output.
+"""
+
 from pathlib import Path
 from typing import List
 

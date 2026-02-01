@@ -1,5 +1,14 @@
 from __future__ import annotations
 
+"""
+Notebook generation utilities.
+
+Functions here emit a Jupyter notebook JSON structure where each top-level
+package becomes a `code` cell (ordered by dependency) and view cells are
+emitted afterwards with identifying metadata. This notebook is intended to be
+executed by the pipeline to produce rendered views.
+"""
+
 import json
 import uuid
 from pathlib import Path
