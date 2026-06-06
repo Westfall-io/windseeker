@@ -50,6 +50,30 @@ package Top {
     assert all("AlsoShouldNotCount" not in v for v in views)
 
 
+def test_collect_views_typed_usage_and_def_not_collected() -> None:
+    """Typed view usages (view x : Def { } and view x : Def;) are collected.
+    'view def' declarations are not collected (they define, not instantiate)."""
+    pkg_name = "Top"
+    pkg_text = """
+package Top {
+  view def StructuralViewDef {
+    // view def — should NOT be collected
+  }
+  view structuralView : StructuralViewDef {
+    // typed usage with block — SHOULD be collected
+  }
+  view summaryView : 'StructuralViewDef';
+  // typed usage with semicolon — SHOULD be collected
+}
+"""
+    views = collect_views_from_top_level_package_text(pkg_name, pkg_text)
+
+    assert "Top::structuralView" in views
+    assert "Top::summaryView" in views
+    # 'view def' must not be treated as a usage
+    assert all("Def" not in v for v in views)
+
+
 def test_collect_all_views_across_packages_and_dedups() -> None:
     package_text = {
         "A": "package A {\n  view V {\n  }\n}\n",
