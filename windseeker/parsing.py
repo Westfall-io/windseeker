@@ -43,7 +43,14 @@ VIEW_START_RE = re.compile(
         |
         [A-Za-z_][\w.:/-]*
     )
-    \s*\{                      # views are blocks
+    \s*
+    (?:                        # a view usage opens with either:
+        \{                     #   untyped block body:   view x { ... }
+        |
+        :\s*                   #   typed usage:          view x : Def { } or view x : Def;
+        (?:'(?:[^'\\]|\\.)*'|[A-Za-z_][\w.:/-]*)   # the view-def name
+        \s*[{;]                #   then a block or terminator
+    )
     """,
     re.VERBOSE,
 )
